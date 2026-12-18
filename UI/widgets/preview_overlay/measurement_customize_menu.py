@@ -737,6 +737,12 @@ class MeasurementCustomizeMenu(QFrame):
         # Pick-only: a QFontComboBox is editable by default, which invites
         # typing a family name into it; the list is the whole interface.
         self._font_combo.setEditable(False)
+        # Otherwise the combo is at least as wide as the longest family
+        # name, and Linux often has long ones ("Noto Sans Tifinagh Agraw
+        # Imazighen"), which pushed the Measurement sidebar off screen.
+        # The row's stretch still lets it fill the available width.
+        self._font_combo.setSizeAdjustPolicy(QComboBox.SizeAdjustPolicy.AdjustToMinimumContentsLengthWithIcon)
+        self._font_combo.setMinimumContentsLength(10)
         block_wheel(self._font_combo)
         self._font_combo.currentFontChanged.connect(self._on_live_field_changed)
         font_row.addWidget(self._font_combo, 1)
